@@ -14,7 +14,9 @@ export const TEACHERS = {
   "chen-wei-yang": {
     name: "Chen-Wei Yang", title: "Senior Lecturer",
     url: "https://www.ltu.se/en/staff/c/chen-wei-yang", photo: "assets/teachers/chen-wei-yang.jpg"
-  }
+  },
+  // Z0027E's page "Lärare och hjälp" gives his role and address, no rank and no photo.
+  "ulf-bodin": { name: "Ulf Bodin", title: "Course coordinator and examiner", url: "https://ltuedu.instructure.com/courses/633/pages/larare-och-hjalp" }
 };
 
 const ZOOM_SE = "https://ltu-se.zoom.us/j/3024506121";
@@ -24,6 +26,7 @@ const SIGNUP = "https://ltuedu.instructure.com/courses/614/modules/items/19985";
 const ZOOM_SEC = "https://ltu-se.zoom.us/j/67959646442";
 const ZOOM_SEC_LAB = "https://ltu-se.zoom.us/my/timufer";
 const SIGNUP_SEC = "https://ltuedu.instructure.com/courses/622/modules/items/20558";
+const ZOOM_PRJ = "https://ltu-se.zoom.us/j/69081256453";
 const SEED_VM = "https://github.com/seed-labs/seed-labs/blob/master/manuals/vm/seedvm-manual.md";
 
 // prefix: label before the code on chips. color: slot 1 to 5. canvasId: null until the course exists in Canvas.
@@ -112,6 +115,34 @@ export const COURSES = {
       { title: "SEED VM setup", url: SEED_VM,
         summary: "The SEED project's manual for the Ubuntu 20.04 virtual machine all four labs run in. The course's Lab Overview links it and asks for the machine to work before the first lab." }
     ]
+  },
+  // Canvas calls it Lp3 V27, but it runs from 4 Dec 2026 to 19 Feb 2027: both study periods, like Z0026E.
+  // A project course: no lectures, no numbered module items, so refs name its pages by title.
+  Z0027E: {
+    name: "Software Project", sv: "Programvaruprojekt", prefix: "PRJ", color: 4, canvasId: 633, zoom: ZOOM_PRJ,
+    teachers: ["ulf-bodin"],
+    quick: [
+      ["Start här", "https://ltuedu.instructure.com/courses/633/pages/start-har"],
+      ["Zoom room", ZOOM_PRJ],
+      ["Project groups", "https://ltuedu.instructure.com/courses/633/pages/projektgrupper"],
+      ["Canvas groups", "https://ltuedu.instructure.com/courses/633/groups"],
+      ["Activity log template (PDF)", "https://ltuedu.instructure.com/courses/633/files/42380"]
+    ],
+    rules: [
+      "Project course, 6 credits, graded U or G: no lectures and no exam",
+      "One system built in a project group of 4 to 5 with Scrum; the group's supervisor is its product owner",
+      "Mandatory: the group's meeting with the supervisor every week, and the final seminar on 19 Feb, where everyone in the group is active",
+      "The group's activity log every Friday at 23:59, eight hand-ins, each passed or failed; late until Monday 23:59",
+      "Three group submissions to the supervisor: review, planning and result, in the form the supervisor decides",
+      "AI tools are allowed: the group agrees its level with the supervisor and writes in the activity log where it used AI"
+    ],
+    note: "The activity log checks one thing each week: that it is handed in and that everyone has written their own rows. Write yours as the work happens, not on Friday night.",
+    must: [], nice: [],
+    optional: [],
+    resources: [
+      { title: "The Scrum Guide", url: "https://scrumguides.org/",
+        summary: "The 2020 guide by Schwaber and Sutherland. The course page \"Så fungerar kursen\" says its roles and terms follow it." }
+    ]
   }
 };
 
@@ -144,6 +175,25 @@ const SEC_STUDY = [
   { week: "2027-01-18", course: "Z0026E", refs: ["3.6"], why: "Lab 3 on Friday is public-key encryption, built on this week's lectures." },
   { week: "2027-01-25", course: "Z0026E", refs: ["4.1", "4.2", "4.3", "4.4", "4.6"], why: "Module 4: two lectures, and both its quizzes close on Saturday 30 Jan." }
 ];
+// Z0027E runs from 4 Dec to 19 Feb, so its lists are split between LP2 and LP3 by date too.
+// From the Start här table ("Kursen på en skärm"). The weekly supervisor meeting has no time in
+// Canvas: each group books its own, so it is a task and a rhythm line, not a session.
+const PRJ_SESSIONS = [
+  S("Z0027E", "2026-12-08", "10:15", "11:45", "seminar", "Course start, the six projects are presented", { ref: "#Kursstart: översikt", why: "The projects get their numbers 1 to 6 here. The group's wish list ranks them by those numbers." }),
+  S("Z0027E", "2027-02-19", "13:00", "16:00", "seminar", "Final seminar, each group demonstrates and presents its system", { ref: "#Slutseminarium", why: "Mandatory, and the course ends here. At most 20 minutes per group, everyone in the group active. The order of the groups comes later." })
+];
+const PRJ_STUDY = [
+  { week: "2026-11-30", course: "Z0027E", refs: ["#Start här", "#Kursbeskrivning", "#Så fungerar kursen", "#Lärare och hjälp"],
+    why: "The course begins on Friday 4 Dec. Four short pages: what to do first, what it takes to pass, Scrum in short, the rules for AI tools and the Definition of Done." },
+  { week: "2026-12-07", course: "Z0027E", refs: ["#Projektgrupper", "#Projektarbete: översikt", "#aktivitetslogg-mall"],
+    why: "Start-up week: the group, the wish list, the supervisor and the first activity log. The template for the log is in the Projektarbete module." }
+];
+const PRJ_NOTES = {
+  "Z0027E:3223": "Group hand-in, typed into the text box by one member: all six projects ranked from 1 (most wanted) to 6, by the numbers given at the course start. The projects are meant to be assigned by Friday 11 Dec.",
+  "Z0027E:3224": "The first log, in the start-up week. One member uploads the whole log as a PDF; everyone writes their own rows first.",
+  "Z0027E:3226": "No log is due on 25 Dec or 1 Jan, so this one follows the break.",
+  "Z0027E:3231": "The last log. The final seminar is one week later."
+};
 const SEC_NOTES = {
   "Z0026E:3087": "40 points, open book. At least 10 needed on each of the four quizzes.",
   "Z0026E:3099": "Presented at the session the same afternoon; the report is due at 23:59.",
@@ -206,7 +256,8 @@ const SESSIONS_LP2 = [
 
   // Z0026E, from the Homepage's Important dates table. It names every lecture, so none is expected.
   // Lectures in the Lecture Zoom room, lab presentations in the Lab Zoom room (zoom overrides the course's).
-  ...SEC_SESSIONS.filter(s => s.date <= "2026-12-20")
+  ...SEC_SESSIONS.filter(s => s.date <= "2026-12-20"),
+  ...PRJ_SESSIONS.filter(s => s.date <= "2026-12-20")
 ];
 
 // Material placed into weeks. week: the Monday. refs expand against the inventory.
@@ -229,7 +280,8 @@ const STUDY_LP2 = [
   { week: "2026-11-09", course: "Z0025E", refs: ["7.3", "7.4", "8.1"] },
   { week: "2026-11-16", course: "Z0025E", refs: ["8.4", "8.5", "10.4"], why: "Midterm 2 on Friday covers modules 5 to 8." },
   { week: "2026-11-16", course: "Z7005E", refs: ["5.3", "5.4"], why: "The Schema asks for these two videos before starting the home exam." },
-  ...SEC_STUDY.filter(s => s.week <= "2026-12-20")
+  ...SEC_STUDY.filter(s => s.week <= "2026-12-20"),
+  ...PRJ_STUDY.filter(s => s.week <= "2026-12-20")
 ];
 
 // Hand-written to-dos that Canvas does not list. id must stay stable: it is the tick box key.
@@ -247,6 +299,19 @@ const SEC_TASKS = [
   T("sec-book3", "Z0026E", "2027-01-18", "Book a Lab 3 presentation slot on the sign-up sheet", "Session Friday 22 Jan from 13:00, slots of 15 minutes, the next free one.", [["Sign-up sheet", SIGNUP_SEC]], "must"),
   T("sec-book4", "Z0026E", "2027-02-01", "Book a Lab 4 presentation slot on the sign-up sheet", "Session Friday 5 Feb from 13:00, slots of 15 minutes, the next free one.", [["Sign-up sheet", SIGNUP_SEC]], "must")
 ];
+const PRJ_GROUPS = "https://ltuedu.instructure.com/courses/633/groups";
+const PRJ_PAGE = slug => "https://ltuedu.instructure.com/courses/633/pages/" + slug;
+const PRJ_TASKS = [
+  T("prj-group", "Z0027E", "2026-12-04", "Join a project group in Canvas, 4 to 5 people", "By Wednesday 9 Dec at 23:59, under People, Groups: everyone joins the same one of Project group 1 to 6. The group hand-ins are made in that group. A group under four gets members moved in by lot.", [["Canvas groups", PRJ_GROUPS], ["Kursstart: översikt", PRJ_PAGE("kursstart-oversikt")]], "must"),
+  T("prj-log", "Z0027E", "2026-12-07", "Start the group's activity log from the template", "One shared document that grows week by week, newest week on top. The page suggests keeping it in the group's repository, for example docs/aktivitetslogg.md.", [["Projektarbete: översikt", PRJ_PAGE("projektarbete-oversikt")], ["Template (PDF)", "https://ltuedu.instructure.com/courses/633/files/42380"]], "must"),
+  T("prj-supervisor", "Z0027E", "2026-12-11", "Email the supervisor and book the first meeting", "Once the projects are assigned (the aim is Friday 11 Dec). The supervisors' addresses come on the Projektgrupper page with the assignment. Bring: questions about the task, a fixed weekly meeting time, and which tool holds the code and the Product Backlog.", [["Projektgrupper", PRJ_PAGE("projektgrupper")]], "must"),
+  T("prj-handins", "Z0027E", "2026-12-14", "Ask the supervisor how and when the three group submissions are handed in", "Review, planning and result. Canvas gives them no dates and no assignments: they go to the supervisor, in the form the supervisor decides. The page says to ask early.", [["Projektarbete: översikt", PRJ_PAGE("projektarbete-oversikt")]], "must"),
+  T("prj-dod", "Z0027E", "2026-12-14", "Write the group's Definition of Done and choose its AI level", "Both are agreed with the supervisor and looked over at every sprint boundary. The AI level is one of three: none, a little, quite a lot.", [["Så fungerar kursen", PRJ_PAGE("sa-fungerar-kursen")]]),
+  T("prj-repo", "Z0027E", "2026-12-14", "Set up the shared repository and the Product Backlog, and give the supervisor access", "GitHub or GitLab (repository, Issues and Projects) are the examples given; another tool such as Trello is fine if the supervisor agrees.", [["Så fungerar kursen", PRJ_PAGE("sa-fungerar-kursen")]]),
+  T("prj-rehearse", "Z0027E", "2027-02-15", "Plan and rehearse the 20 minutes for the final seminar", "Who says and shows what, so that everyone is active. Test screen sharing in Zoom, and keep a reserve (screenshots or a short recording) in case the demonstration fails.", [["Slutseminarium", PRJ_PAGE("slutseminarium")]], "must")
+];
+const PRJ_TASK_FOR = { "prj-group": "Z0027E:3223", "prj-log": "Z0027E:3224" };
+PRJ_TASKS.forEach(t => { if (PRJ_TASK_FOR[t.id]) t.for = PRJ_TASK_FOR[t.id]; });
 const SEC_TASK_FOR = { "sec-vm": "Z0026E:3099", "sec-book1": "Z0026E:3099", "sec-book2": "Z0026E:3102", "sec-book3": "Z0026E:3101", "sec-book4": "Z0026E:3104" };
 SEC_TASKS.forEach(t => { if (SEC_TASK_FOR[t.id]) t.for = SEC_TASK_FOR[t.id]; });
 const TASKS_LP2 = [
@@ -268,7 +333,8 @@ const TASKS_LP2 = [
   T("w48-book", "Z7005E", "2026-11-26", "Book the oral examination slot", "The Doodle link came as a Canvas message from Josef Hallberg on 26 Nov (Canvas Inbox, also sent by email), for those who handed in the home exam. Slots are 15 minutes on Zoom. Doodle confirms the slot by email.", [["Canvas Inbox", "https://ltuedu.instructure.com/conversations"], ["Schema page", "https://ltuedu.instructure.com/courses/613/pages/schema"]], "must"),
   T("w49-reexam", "Z7005E", "2026-11-30", "Only without a passed home exam: do the re-exam, Apples2Apples", "For anyone who did not hand in the home exam or does not pass it. Canvas sets no deadline: hand in whenever. The teacher's message of 26 Nov says grading may be slow, and that helping and supporting each other is fine.", [["Omtentamen - Apples2Apples", "https://ltuedu.instructure.com/courses/613/assignments/3025"]]),
   T("w49-complete", "Z0025E", "2026-11-30", "Check the three requirements for completing the course", "Announcement of 25 Nov: complete all labs, reach 150 points across the two midterms with at least 75 on each, and reach at least 150 points across the eight quizzes. It asks for all of this to be done before the end of this week (4 Dec). The quizzes close on 2 Dec.", [["Announcement", "https://ltuedu.instructure.com/courses/614/discussion_topics/4144"], ["Grades", "https://ltuedu.instructure.com/courses/614/grades"]], "must"),
-  ...SEC_TASKS.filter(t => t.date <= "2026-12-20")
+  ...SEC_TASKS.filter(t => t.date <= "2026-12-20"),
+  ...PRJ_TASKS.filter(t => t.date <= "2026-12-20")
 ];
 
 // Which deadline a task feeds, keyed by task id. A task that feeds a deadline inherits MUST.
@@ -291,7 +357,8 @@ const NOTES_LP2 = {
   "Z0025E:3040": "Last lab. After this, only quizzes and the second midterm remain in Z0025E.",
   "Z0025E:3031": "Again a 75 point minimum, and the combined 150 has to be there.",
   "Z0025E:quizzes": "150 of 300 points needed. With the weekly rhythm, these points are already in the bag.",
-  ...SEC_NOTES
+  ...SEC_NOTES,
+  ...PRJ_NOTES
 };
 
 // What an assessment tests, keyed "course:assignmentId", as refs. The page already applies a rule
@@ -380,8 +447,8 @@ export const TERMS = [
   {
     id: "ht26-lp2", label: "LP2", period: "Autumn 2026, week 38 to week 51",
     start: "2026-09-14", end: "2026-12-20",
-    courses: ["Z7005E", "Z0025E", "Z0026E"],
-    extra: "Z0025E and Z0026E deadlines fall at 23:59, Z7005E deadlines at 17:00. Z0026E carries on in LP3.",
+    courses: ["Z7005E", "Z0025E", "Z0026E", "Z0027E"],
+    extra: "Z0025E, Z0026E and Z0027E deadlines fall at 23:59, Z7005E deadlines at 17:00. Z0026E and Z0027E carry on in LP3.",
     weekFlags: { "2026-09-14": "set up", "2026-10-05": "tight", "2026-10-19": "crunch", "2026-11-02": "worst week" },
     rhythm: [
       { html: "<strong>Mornings follow the schedule.</strong> All three courses teach in the morning and rarely collide, so keep 09:00 to 12:00 free for whichever has a session." },
@@ -390,21 +457,24 @@ export const TERMS = [
       { html: "<strong>Friday is report day</strong> in whichever course has one due." },
       { c: "Z7005E", html: "<strong>Two hours of exercise a week.</strong> The Z7005E Schema puts it in the plan, so treat it as scheduled." },
       { html: "<strong>Check the Canvas calendar every Monday.</strong> Z7005E lists weeks 44, 46 and 47 as empty and Z0025E says to expect changes, so sessions can appear in either course." },
-      { c: "Z0026E", html: "<strong>Take each Z0026E quiz in the week its module ends.</strong> They are open book, and every quiz needs at least 10 points of its own." }
+      { c: "Z0026E", html: "<strong>Take each Z0026E quiz in the week its module ends.</strong> They are open book, and every quiz needs at least 10 points of its own." },
+      { c: "Z0027E", html: "<strong>Z0027E has one fixed point a week: the activity log on Friday at 23:59.</strong> The meeting with the supervisor is weekly and mandatory too, at the time the group books." }
     ],
     sessions: SESSIONS_LP2, study: STUDY_LP2, tasks: TASKS_LP2, notes: NOTES_LP2, needs: NEEDS_LP2, prep: PREP_LP2
   },
   {
-    id: "vt27-lp3", label: "LP3", period: "Spring 2027, week 2 to week 5", start: "2027-01-11", end: "2027-02-07",
-    courses: ["Z0026E"],
-    extra: "Z0026E deadlines fall at 23:59. Its first weeks, from 23 Nov, are in LP2.",
+    // From week 1, for the Z0027E log due on 8 Jan, to week 7, for its final seminar on 19 Feb.
+    id: "vt27-lp3", label: "LP3", period: "Spring 2027, week 1 to week 7", start: "2027-01-04", end: "2027-02-21",
+    courses: ["Z0026E", "Z0027E"],
+    extra: "Deadlines in both courses fall at 23:59. Their first weeks, from 23 Nov and 4 Dec, are in LP2.",
     weekFlags: {},
     rhythm: [
       { c: "Z0026E", html: "<strong>Lectures on Monday and Tuesday mornings, labs on Friday afternoons.</strong> Each module's quiz closes on the Saturday after its lectures." },
-      { c: "Z0026E", html: "<strong>Book the lab slot as soon as the week starts.</strong> The sheet fills from 13:00 with no gaps, so an early booking is an early slot." }
+      { c: "Z0026E", html: "<strong>Book the lab slot as soon as the week starts.</strong> The sheet fills from 13:00 with no gaps, so an early booking is an early slot." },
+      { c: "Z0027E", html: "<strong>Z0027E runs in sprints the group sets with its supervisor.</strong> Fixed by the course: the weekly supervisor meeting, the activity log every Friday at 23:59, and the final seminar on 19 Feb." }
     ],
-    sessions: SEC_SESSIONS.filter(s => s.date >= "2027-01-11"), study: SEC_STUDY.filter(s => s.week >= "2027-01-11"),
-    tasks: SEC_TASKS.filter(t => t.date >= "2027-01-11"), notes: SEC_NOTES, needs: {}, prep: []
+    sessions: [...SEC_SESSIONS, ...PRJ_SESSIONS].filter(s => s.date >= "2027-01-04"), study: [...SEC_STUDY, ...PRJ_STUDY].filter(s => s.week >= "2027-01-04"),
+    tasks: [...SEC_TASKS, ...PRJ_TASKS].filter(t => t.date >= "2027-01-04"), notes: { ...SEC_NOTES, ...PRJ_NOTES }, needs: {}, prep: []
   }
 ];
 

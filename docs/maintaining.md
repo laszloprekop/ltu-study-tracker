@@ -109,7 +109,7 @@ Add a term to `TERMS` with `start`, `end`, `courses` and empty `sessions`, `stud
 fill in sessions from its schedule page. `docs/canvas-data-map.md` records where the data lives
 in Canvas and what is and is not machine-readable.
 
-A course that crosses two study periods (Z0026E: 23 Nov to 5 Feb) is listed in both terms'
+A course that crosses two study periods (Z0026E: 23 Nov to 5 Feb; Z0027E: 4 Dec to 19 Feb) is listed in both terms'
 `courses`. Its deadlines come from Canvas and each term shows those inside its own `start` and
 `end`. Its sessions, study weeks and tasks are written once (`SEC_SESSIONS`, `SEC_STUDY`,
 `SEC_TASKS`) and split between the terms by date. The build fails on a session, task or study week

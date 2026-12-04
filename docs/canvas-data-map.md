@@ -218,3 +218,34 @@ it in both LP2 and LP3 (`docs/maintaining.md`, Adding a study period).
 - **Grade limits disagree by one point:** the Syllabus gives 100 to 120 quiz points for a 5, the
   "Assessments and examination" page 101 to 120 (and 80 to 100 for a 4). Not tied to a date, so
   it is in the course's rules rather than in `DISAGREEMENTS`.
+
+## Course 633, Z0027E Programvaruprojekt (scanned 2026-12-04)
+
+Read with `node tools/scan/dump-course.mjs 633 <dir>`, student token, read-only. Canvas names it
+"Lp3 V27", but it runs from 4 Dec 2026 to 19 Feb 2027, so the page lists it in both LP2 and LP3.
+LP3 was widened for it: from 4 Jan (the log due on 8 Jan) to 21 Feb (the final seminar).
+
+- **A project course:** no lectures, no quizzes, no exam, graded U or G. Four modules, nine pages
+  in all, written on 3 Dec. Nothing is numbered, so refs name the pages by title (`"#Slutseminarium"`).
+- **Sessions:** only two have a time, both in the "Kursen på en skärm" table of the front page
+  ("Start här"): the course start on 8 Dec, 10:15 to 11:45, and the final seminar on 19 Feb, 13:00
+  to 16:00, in one Zoom room. The weekly supervisor meeting is mandatory but each group books its
+  own, so Canvas has no time for it: it is a rule, a rhythm line and a task, not a session.
+- **Assignments:** nine, all group hand-ins, pass or fail, 0 points: "Önskelista" (10 Dec, a text
+  entry ranking the six projects) and "Aktivitetslogg 1" to "8" (Fridays 23:59, 11 Dec to 12 Feb,
+  none on 25 Dec or 1 Jan). Each log locks on the Monday after, 23:59: that is the late hand-in.
+- **Not in Canvas as assignments:** the three group submissions the syllabus asks for (review,
+  planning, result). They go to the supervisor, in the form and at the time the supervisor decides.
+- **Dates without an assignment:** groups formed by 9 Dec 23:59; projects assigned by 11 Dec (an
+  aim, not a promise). Both are tasks in the plan.
+- **Still empty on the day of the scan:** the six projects (titles, descriptions), the supervisors
+  and their addresses, and the table of which group has which project, all on the page
+  "Projektgrupper". The order of the groups at the final seminar "comes later". Scan again after
+  the course start on 8 Dec and after 11 Dec.
+- **Groups:** six Canvas groups "Project Groups 1" to "6" (the pages call them "Project group 1-6"),
+  4 to 5 members each; the syllabus allows 3 to 5. Group categories answer 403.
+- **Files:** the activity log template as `aktivitetslogg-mall.docx` (file 42379, a module item) and
+  `.pdf` (42380, linked from "Projektarbete: översikt"). The files list is open to students here.
+- **Completion:** no item has a completion rule, unlike 614 and 622.
+- **Teacher:** Ulf Bodin, course coordinator and examiner ("Lärare och hjälp"). No calendar events,
+  no discussions, an empty syllabus body, one announcement (3 Dec).

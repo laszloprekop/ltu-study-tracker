@@ -2,7 +2,7 @@
 
 A study planner for students of LTU courses: what is on today, what is due, what to study before
 it, and what has been done. Built for the classmates of Z7005E Programvaruteknik, Z0025E
-Computer Networks and Z0026E Computer and Network Security, 2026 to 2027; courses are data, so more
+Computer Networks, Z0026E Computer and Network Security and Z0027E Programvaruprojekt, 2026 to 2027; courses are data, so more
 can be added.
 
 ![The Day Planner view in dark mode: the day plan in 15-minute slots with free time and the week's unplaced work](docs/images/hero.png)
