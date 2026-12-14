@@ -151,19 +151,21 @@ export const COURSES = {
 const S = (course, date, start, end, kind, title, extra) => Object.assign({ course, date, start, end, kind, title }, extra);
 
 // Z0026E runs from 23 Nov to 5 Feb, so its lists are written once and split between LP2 and LP3 by date.
-const SEC_LAB = "Each group presents and demonstrates its results in the Lab Zoom room at its booked slot; every member attends and waits in the waiting room until called.";
+const SEC_LAB_BASE = "Each group presents and demonstrates its results in the Lab Zoom room at its booked slot; every member attends and waits in the waiting room until called.";
+// Group 8\'s slots from the sign-up sheet (read 14 Dec 2026). Other groups\' slots stay on the sheet, names too.
+const SEC_LAB = slot => SEC_LAB_BASE + " Group 8 is booked at " + slot + " on the sign-up sheet.";
 const SEC_SESSIONS = [
   S("Z0026E", "2026-11-23", "09:00", "10:30", "lecture", "Lecture 1, course introduction and security concepts", { ref: "#Lecture 1:" }),
   S("Z0026E", "2026-11-24", "09:00", "10:30", "lecture", "Lecture 2, secure hashes", { ref: "1.2" }),
   S("Z0026E", "2026-11-26", "09:00", "10:30", "lecture", "Lecture 3, symmetric key cryptography", { ref: "1.3" }),
-  S("Z0026E", "2026-12-14", "13:00", "15:00", "lab", "Lab 1 presentations, symmetric key encryption", { ref: "1.5", zoom: ZOOM_SEC_LAB, why: SEC_LAB }),
-  S("Z0026E", "2026-12-18", "13:00", "15:00", "lab", "Lab 2 presentations, SQL injection attack", { ref: "2.3", zoom: ZOOM_SEC_LAB, why: SEC_LAB }),
+  S("Z0026E", "2026-12-14", "13:00", "15:00", "lab", "Lab 1 presentations, symmetric key encryption", { ref: "1.5", zoom: ZOOM_SEC_LAB, why: SEC_LAB("13:30 to 13:45") }),
+  S("Z0026E", "2026-12-18", "13:00", "15:00", "lab", "Lab 2 presentations, SQL injection attack", { ref: "2.3", zoom: ZOOM_SEC_LAB, why: SEC_LAB("14:15 to 14:30") }),
   S("Z0026E", "2027-01-11", "09:00", "10:30", "lecture", "Lecture 5, public key cryptography", { ref: "3.2" }),
   S("Z0026E", "2027-01-12", "09:00", "10:30", "lecture", "Lecture 6, elliptic curve cryptography", { ref: "3.3" }),
-  S("Z0026E", "2027-01-22", "13:00", "15:00", "lab", "Lab 3 presentations, public-key encryption", { ref: "3.5", zoom: ZOOM_SEC_LAB, why: SEC_LAB }),
+  S("Z0026E", "2027-01-22", "13:00", "15:00", "lab", "Lab 3 presentations, public-key encryption", { ref: "3.5", zoom: ZOOM_SEC_LAB, why: SEC_LAB("14:15 to 14:30") }),
   S("Z0026E", "2027-01-25", "09:00", "10:30", "lecture", "Lecture 7, authentication", { ref: "4.2" }),
   S("Z0026E", "2027-01-26", "09:00", "10:30", "lecture", "Lecture 8, network security", { ref: "4.3" }),
-  S("Z0026E", "2027-02-05", "13:00", "15:00", "lab", "Lab 4 presentations, TCP vulnerabilities", { ref: "4.5", zoom: ZOOM_SEC_LAB, why: SEC_LAB })
+  S("Z0026E", "2027-02-05", "13:00", "15:00", "lab", "Lab 4 presentations, TCP vulnerabilities", { ref: "4.5", zoom: ZOOM_SEC_LAB, why: SEC_LAB("14:15 to 14:30") })
 ];
 const SEC_STUDY = [
   { week: "2026-11-23", course: "Z0026E", refs: ["#Syllabus", "#Assessments and examination", "#Lab Overview", "#Required Software", "0.1", "0.2", "1.1", "1.2", "1.3"],
@@ -186,10 +188,12 @@ const PRJ_STUDY = [
   { week: "2026-11-30", course: "Z0027E", refs: ["#Start här", "#Kursbeskrivning", "#Så fungerar kursen", "#Lärare och hjälp"],
     why: "The course begins on Friday 4 Dec. Four short pages: what to do first, what it takes to pass, Scrum in short, the rules for AI tools and the Definition of Done." },
   { week: "2026-12-07", course: "Z0027E", refs: ["#Projektgrupper", "#Projektarbete: översikt", "#aktivitetslogg-mall"],
-    why: "Start-up week: the group, the wish list, the supervisor and the first activity log. The template for the log is in the Projektarbete module." }
+    why: "Start-up week: the group, the wish list, the supervisor and the first activity log. The template for the log is in the Projektarbete module." },
+  { week: "2026-12-14", course: "Z0027E", refs: ["#Projektgrupper", "#Så fungerar kursen"],
+    why: "The projects are assigned. Write to your supervisor and book the first meeting; the course recommends starting the preparation this week. The Projektgrupper page has the project descriptions, supervisors and addresses." }
 ];
 const PRJ_NOTES = {
-  "Z0027E:3223": "Group hand-in, typed into the text box by one member: all six projects ranked from 1 (most wanted) to 6, by the numbers given at the course start. The projects are meant to be assigned by Friday 11 Dec.",
+  "Z0027E:3223": "Group hand-in, typed into the text box by one member: all six projects ranked from 1 (most wanted) to 6, by the numbers given at the course start. The projects were assigned on Friday 11 Dec: all 720 possible assignments were compared on the wish lists, three groups got their first choice and three their second (method on Kursstart: översikt).",
   "Z0027E:3224": "The first log, in the start-up week. One member uploads the whole log as a PDF; everyone writes their own rows first.",
   "Z0027E:3226": "No log is due on 25 Dec or 1 Jan, so this one follows the break.",
   "Z0027E:3231": "The last log. The final seminar is one week later."
@@ -294,17 +298,17 @@ const SEC_TASKS = [
   T("sec-vm", "Z0026E", "2026-11-23", "Install VirtualBox and the SEED Ubuntu 20.04 VM", "Every lab runs in it. The Lab Overview asks for it to be installed and working before the first lab.",
     [["VirtualBox", "https://www.virtualbox.org/"], ["SEED VM", "https://seedsecuritylabs.org/labsetup.html"], ["Setup manual", SEED_VM]], "must"),
   T("sec-group", "Z0026E", "2026-11-23", "Form a lab group of 3 to 4", "All four labs are group work with a group presentation. The sign-up sheet asks for the group number and every name.", [["Lab sign-up sheet", SIGNUP_SEC]], "must"),
-  T("sec-book1", "Z0026E", "2026-12-07", "Book a Lab 1 presentation slot on the sign-up sheet", "Session Monday 14 Dec from 13:00, slots of 15 minutes. The sheet asks to take the next free slot, with no gaps.", [["Sign-up sheet", SIGNUP_SEC]], "must"),
-  T("sec-book2", "Z0026E", "2026-12-14", "Book a Lab 2 presentation slot on the sign-up sheet", "Session Friday 18 Dec from 13:00, slots of 15 minutes, the next free one.", [["Sign-up sheet", SIGNUP_SEC]], "must"),
-  T("sec-book3", "Z0026E", "2027-01-18", "Book a Lab 3 presentation slot on the sign-up sheet", "Session Friday 22 Jan from 13:00, slots of 15 minutes, the next free one.", [["Sign-up sheet", SIGNUP_SEC]], "must"),
-  T("sec-book4", "Z0026E", "2027-02-01", "Book a Lab 4 presentation slot on the sign-up sheet", "Session Friday 5 Feb from 13:00, slots of 15 minutes, the next free one.", [["Sign-up sheet", SIGNUP_SEC]], "must")
+  T("sec-book1", "Z0026E", "2026-12-07", "Book a Lab 1 presentation slot on the sign-up sheet", "Session Monday 14 Dec from 13:00, slots of 15 minutes. The sheet asks to take the next free slot, with no gaps. Group 8 took 13:30 to 13:45.", [["Sign-up sheet", SIGNUP_SEC]], "must"),
+  T("sec-book2", "Z0026E", "2026-12-14", "Book a Lab 2 presentation slot on the sign-up sheet", "Session Friday 18 Dec from 13:00, slots of 15 minutes, the next free one. Group 8 took 14:15 to 14:30.", [["Sign-up sheet", SIGNUP_SEC]], "must"),
+  T("sec-book3", "Z0026E", "2027-01-18", "Book a Lab 3 presentation slot on the sign-up sheet", "Session Friday 22 Jan from 13:00, slots of 15 minutes, the next free one. Group 8 has already put its name on 14:15 to 14:30.", [["Sign-up sheet", SIGNUP_SEC]], "must"),
+  T("sec-book4", "Z0026E", "2027-02-01", "Book a Lab 4 presentation slot on the sign-up sheet", "Session Friday 5 Feb from 13:00, slots of 15 minutes, the next free one. Group 8 has already put its name on 14:15 to 14:30.", [["Sign-up sheet", SIGNUP_SEC]], "must")
 ];
 const PRJ_GROUPS = "https://ltuedu.instructure.com/courses/633/groups";
 const PRJ_PAGE = slug => "https://ltuedu.instructure.com/courses/633/pages/" + slug;
 const PRJ_TASKS = [
   T("prj-group", "Z0027E", "2026-12-04", "Join a project group in Canvas, 4 to 5 people", "By Wednesday 9 Dec at 23:59, under People, Groups: everyone joins the same one of Project group 1 to 6. The group hand-ins are made in that group. A group under four gets members moved in by lot.", [["Canvas groups", PRJ_GROUPS], ["Kursstart: översikt", PRJ_PAGE("kursstart-oversikt")]], "must"),
   T("prj-log", "Z0027E", "2026-12-10", "Start the group's activity log from the template", "Once the group exists (groups are set by Wednesday 9 Dec). One shared document that grows week by week, newest week on top. Any shared document will do for the first week; the page suggests moving it to the group's repository later, for example docs/aktivitetslogg.md.", [["Projektarbete: översikt", PRJ_PAGE("projektarbete-oversikt")], ["Template (PDF)", "https://ltuedu.instructure.com/courses/633/files/42380"]], "must"),
-  T("prj-supervisor", "Z0027E", "2026-12-11", "Email the supervisor and book the first meeting", "Once the projects are assigned (the aim is Friday 11 Dec). The supervisors' addresses come on the Projektgrupper page with the assignment. Bring: questions about the task, a fixed weekly meeting time, and which tool holds the code and the Product Backlog.", [["Projektgrupper", PRJ_PAGE("projektgrupper")]], "must"),
+  T("prj-supervisor", "Z0027E", "2026-12-11", "Email the supervisor and book the first meeting", "The projects were assigned on Friday 11 Dec; the Projektgrupper page lists each group's project, supervisors and their addresses. Write to the supervisor (both, if the project has two) and bring: questions about the task, a proposal for a fixed weekly meeting time, and which tool holds the code and the Product Backlog. The course recommends starting the preparation in week 51 (14 to 18 Dec).", [["Projektgrupper", PRJ_PAGE("projektgrupper")]], "must"),
   T("prj-handins", "Z0027E", "2026-12-14", "Ask the supervisor how and when the three group submissions are handed in", "Review, planning and result. Canvas gives them no dates and no assignments: they go to the supervisor, in the form the supervisor decides. The page says to ask early.", [["Projektarbete: översikt", PRJ_PAGE("projektarbete-oversikt")]], "must"),
   T("prj-dod", "Z0027E", "2026-12-14", "Write the group's Definition of Done and choose its AI level", "Both are agreed with the supervisor and looked over at every sprint boundary. The AI level is one of three: none, a little, quite a lot.", [["Så fungerar kursen", PRJ_PAGE("sa-fungerar-kursen")]]),
   T("prj-repo", "Z0027E", "2026-12-14", "Set up the shared repository and the Product Backlog, and give the supervisor access", "GitHub or GitLab (repository, Issues and Projects) are the examples given; another tool such as Trello is fine if the supervisor agrees.", [["Så fungerar kursen", PRJ_PAGE("sa-fungerar-kursen")]]),

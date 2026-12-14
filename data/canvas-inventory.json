@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T08:59:40.674Z",
+ "generatedAt": "2026-12-14T20:06:16.902Z",
  "courses": {
   "Z7005E": {
    "canvasId": 613,
@@ -4507,9 +4507,9 @@
        "section": null,
        "url": "https://ltuedu.instructure.com/courses/633/modules/items/21375",
        "indent": 0,
-       "words": 400,
+       "words": 467,
        "videos": 0,
-       "files": 1,
+       "files": 0,
        "minutes": 5
       },
       {
@@ -4535,7 +4535,7 @@
        "section": null,
        "url": "https://ltuedu.instructure.com/courses/633/modules/items/21377",
        "indent": 0,
-       "words": 660,
+       "words": 843,
        "videos": 0,
        "files": 0,
        "minutes": 5
@@ -4549,7 +4549,7 @@
        "section": null,
        "url": "https://ltuedu.instructure.com/courses/633/modules/items/21378",
        "indent": 0,
-       "words": 96,
+       "words": 110,
        "videos": 0,
        "files": 0,
        "minutes": 5
@@ -4571,7 +4571,7 @@
        "section": null,
        "url": "https://ltuedu.instructure.com/courses/633/modules/items/21379",
        "indent": 0,
-       "words": 425,
+       "words": 510,
        "videos": 0,
        "files": 0,
        "minutes": 5
@@ -4585,7 +4585,7 @@
        "section": null,
        "url": "https://ltuedu.instructure.com/courses/633/modules/items/21380",
        "indent": 0,
-       "words": 143,
+       "words": 805,
        "videos": 0,
        "files": 0,
        "minutes": 5
@@ -4626,9 +4626,9 @@
        "section": null,
        "url": "https://ltuedu.instructure.com/courses/633/modules/items/21382",
        "indent": 0,
-       "words": 477,
+       "words": 586,
        "videos": 0,
-       "files": 2,
+       "files": 0,
        "minutes": 5
       },
       {
@@ -4945,6 +4945,20 @@
      "posted": "2026-12-03",
      "url": "https://ltuedu.instructure.com/courses/633/discussion_topics/4148",
      "text": "Nu finns kursrummet på plats. Börja på sidan Start här. Där hittar ni allt annat. Så kommer ni igång: 1. Bilda grupp i Canvas under Personer → Grupper: gå med i en av grupperna Project group 1–6, 4–5 personer per grupp, senast onsdag 9 december kl. 23.59. 2. Kursstart tisdag 8 december kl. 10.15–11.45 i Zoom, med samma länk som tidigare (anslut till Zoom-mötet). Där presenteras projekten. 3. Önskelista: gruppen lämnar in sin önskelista senast torsdag 10 december kl. 23.59. 4. Tilldelning: målet är att projekten är tilldelade fredag 11 december. Därefter kontaktar gruppen sin handledare via e-p"
+    },
+    {
+     "id": 4149,
+     "title": "Z0027E - Presentation och projektbeskrivningar",
+     "posted": "2026-12-08",
+     "url": "https://ltuedu.instructure.com/courses/633/discussion_topics/4149",
+     "text": "Hej alla, Tack för i dag! Två saker finns nu i Canvas: - Bilderna från kursstarten tisdag 8 december: länken till PDF:en finns på sidan Kursstart: översikt. Ni hittar dem också under Filer → Presentationer. - Projektbeskrivningarna: alla sex projekt, med handledare och en kort beskrivning på engelska, finns på sidan Projektgrupper. Nästa steg: 1. Bilda grupp under Personer → Grupper senast onsdag 9 december kl. 23.59. 2. Önskelista: gruppen rankar alla sex projekt och lämnar in senast torsdag 10 december kl. 23.59. 3. Tilldelning: målet är att projekten är tilldelade fredag 11 december. Mvh Ul"
+    },
+    {
+     "id": 4157,
+     "title": "Z0027E - Projekttilldelning klar, dax att kontakta handledare",
+     "posted": "2026-12-11",
+     "url": "https://ltuedu.instructure.com/courses/633/discussion_topics/4157",
+     "text": "Hej alla, Projekten är tilldelade. Varje grupp har fått ett projekt: Project group 1: 5. Verified LLM Answers from Knowledge Graphs (Oskar Wintercorn och Ulf Bodin) Project group 2: 3. Supply Chains Traceability (Jan van Deventer) Project group 3: 4. Parallel Payment Settlement Explorer (Jonathan Ato Markin) Project group 4: 2. Timeless debugging of ELF files (Carl Borngrund) Project group 5: 1. Platform for a PLC-Controlled Production Line (Franziska Sievert, med stöd av Eric Chiquito) Project group 6: 6. Delegated Agent Access via Policy-Governed MCP (Eric Chiquito och Ulf Bodin) Så fördelad"
     }
    ]
   }
