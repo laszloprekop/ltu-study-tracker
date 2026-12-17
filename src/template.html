@@ -617,7 +617,17 @@ section{margin-bottom:30px}
 .dayhead .free b{font-weight:600; color:var(--ok)}
 .row{display:flex; gap:11px; align-items:flex-start; padding:7px 0}
 .row .when{flex:0 0 78px; font-size:12.5px; color:var(--muted); padding-top:2px; line-height:1.35}
+/* A row with no tick box (a session, a calendar event) gives the box's place, 16 px and the gap, to its
+   time column, so every title in a day starts at the same left edge and the time gets the room. */
+.row:not(:has(> .box)) .when{flex-basis:calc(78px + 16px + 11px)}
 .row .body{flex:1 1 auto; min-width:0}
+/* Today's block in a week: a faint wash behind the day's name, strip and rows, so they read as one group.
+   It bleeds into the card's side padding; the content keeps its place. */
+.daygrp{margin:20px -16px 0; padding:0 16px 8px; background:color-mix(in oklch, var(--now-container) 15%, transparent)}
+.daygrp:first-child,.ann + .daygrp{margin-top:6px}
+.daygrp > .dayhead:first-child{margin-top:8px}
+/* beside the rail (wide screens) the wash reaches the card's left edge, behind the day's name and the week overview */
+@media (min-width:681px){ .week:not(.collapsed) .daygrp{margin-left:calc(-16px - var(--rail)); padding-left:calc(16px + var(--rail))} }
 .row .body label,.row .body .block{display:block}
 .row .body label{cursor:pointer}
 .row .t{display:block}
@@ -1271,6 +1281,7 @@ body.colored table.all tr:not(.done) .tt{color:var(--cc)}
   .week .dayhead .dh-lead{flex-basis:auto}
   .week .dayhead .dh-lead .dh-rule{display:none}
   .row .when{flex-basis:64px}
+  .row:not(:has(> .box)) .when{flex-basis:calc(64px + 16px + 11px)}
   .settings,.progress{margin-left:0}
 }
 </style>
@@ -2128,10 +2139,12 @@ function weekRows(t, days, span, mon, today){
     // the Narvaro report draft unfolds under its row, or under the Day Plan when the day is open
     var nvp = function(r){ return r.kind === "narvaro" && state.nvOpen === r.mon ? narvaroPanel(t, r.mon) : ""; };
     var open = state.weekDay === x.d, rowsHtml = x.rows.map(function(r){ return row(r) + (open ? "" : nvp(r)); }).join("");
+    if (x.d === today) out += '<div class="daygrp">';
     out += '<div class="dayhead' + (x.d === today ? ' today" id="today' : '') + '" data-date="' + x.d + '"><span class="dh-lead"><span class="dh-l">' + (x.d === today ? 'Today \u00B7 ' : '') + esc(x.d === today ? longDay(x.d) : fullDay(x.d)) + '</span><span class="dh-rule"></span></span><span class="free"></span><span class="dh-rule"></span>' +
       '<button type="button" class="plan" data-plan="' + x.d + '" aria-expanded="' + open + '">' + ic(open ? "x" : "clock", "sm") + (open ? 'Close the plan' : 'Plan') + '</button></div>';
     out += open ? renderDayPlan(t, x.d, '<div class="dp-sec"><h4>' + ic("clipboard-text") + 'This day</h4>' + (rowsHtml ? '<div class="rows">' + rowsHtml + '</div>' : '<div class="none">No sessions or deadlines.</div>') + '</div>')
       + x.rows.map(nvp).join("") : dayStrip(x, span, today) + rowsHtml;
+    if (x.d === today) out += '</div>';
   });
   return out;
 }
